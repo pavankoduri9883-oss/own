@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Janiki — Surprise</title>
+  <style>
+    :root{--bg:#0b1020;--card:#0f1724;--accent:#ff6b81;--muted:#9aa4bd;--glass:rgba(255,255,255,0.04)}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071026 0%, #0b1020 100%);color:#eef2ff}
+    .wrap{height:100vh;display:grid;place-items:center;padding:30px}
+    .card{width:min(920px,94%);height:min(760px,94vh);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;box-shadow:0 10px 30px rgba(2,6,23,0.6);overflow:hidden;position:relative}
+    header{position:absolute;top:14px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;z-index:50}
+    .pager{display:flex;gap:8px;align-items:center}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    button:hover{border-color:var(--accent);color:#fff}
+    main{height:100%;display:flex;transition:transform .7s cubic-bezier(.2,.9,.3,1);}
+    section{min-width:100%;padding:80px 70px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;align-items:center;justify-content:center}
+    h1{font-size:36px;margin:0}
+    p{font-size:18px;margin:0;color:var(--muted)}
+
+    /* Page specific styles */
+    .hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .heart{position:absolute;width:26px;height:26px;background:radial-gradient(circle at 30% 30%,#fff,transparent 20%),linear-gradient(45deg,#ff9aa2,#ff6b81);transform:rotate(-45deg);border-radius:6px 6px 0 0}
+
+    /* Typewriter */
+    .type{font-family:serif;font-size:22px;white-space:pre-wrap}
+    .glow{color:var(--accent);text-shadow:0 0 8px rgba(255,107,129,0.6)}
+
+    /* Bounce title */
+    .bigq{font-size:40px}
+    .bounce{display:inline-block;animation:pop .9s ease both}
+    @keyframes pop{0%{transform:scale(.6)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+    /* Hover shake */
+    .option{background:var(--glass);padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:transform .15s}
+    .option:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+
+    /* Reveal */
+    .reveal{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);opacity:0;transform:translateY(10px);transition:all .45s}
+    .reveal.show{opacity:1;transform:none}
+
+    /* Photos */
+    .photo{width:360px;height:360px;border-radius:16px;background:#0b1220;border:1px solid rgba(255,255,255,0.03);display:grid;place-items:center;overflow:hidden}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .pop{animation:popImg .7s cubic-bezier(.2,.9,.3,1)}
+    @keyframes popImg{0%{transform:scale(.92);opacity:0}100%{transform:none;opacity:1}}
+
+    /* Neon */
+    .neon{font-weight:700;text-shadow:0 0 6px rgba(255,107,129,0.35),0 0 20px rgba(255,107,129,0.12)}
+
+    /* Slide up */
+    .from-bottom{transform:translateY(14px);opacity:0;transition:all .6s}
+    .from-bottom.show{transform:none;opacity:1}
+
+    /* Zoom */
+    .zoom{transform:scale(.94);opacity:.85;transition:all .6s}
+    .zoom.show{transform:none;opacity:1}
+
+    /* Pulsing heart */
+    .heart-big{font-size:64px}
+    .pulse{animation:pulse 1s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.16)}100%{transform:scale(1)}}
+
+    /* Countdown */
+    .count{font-size:72px;font-weight:800}
+
+    /* Confetti placeholder */
+    .confetti{position:absolute;inset:0;pointer-events:none}
+
+    footer{position:absolute;bottom:14px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;padding:0 6px;z-index:50}
+    .dots{display:flex;gap:6px}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.06)}
+    .dot.active{background:var(--accent);box-shadow:0 4px 10px rgba(255,107,129,0.14)}
+
+    /* responsive */
+    @media (max-width:720px){.photo{width:260px;height:260px}.bigq{font-size:28px}.count{font-size:44px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <header>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="font-weight:700;font-size:18px">Janiki ♥</div>
+          <div style="color:var(--muted);font-size:13px">20 pages surprise</div>
+        </div>
+        <div class="pager">
+          <button id="prev">Prev</button>
+          <button id="next">Next</button>
+        </div>
+      </header>
+
+      <div class="hearts" id="hearts"></div>
+
+      <main id="pages">
+        <!-- PAGE 1 -->
+        <section data-index="1">
+          <h1 class="glow">Janikiiii… ❤️</h1>
+          <div class="type" id="type1">Nuvvu ... ee page open chesav annte nenu automatic ga smile avuta
+Ee roju neekosam oka small surprise… slowly open cheyyu.</div>
+          <p style="color:var(--muted)">(Animation: Typewriter + heart float)</p>
+        </section>
+
+        <!-- PAGE 2 -->
+        <section data-index="2">
+          <div class="bigq bounce">❓ “Nenu ninnu propose chesina date gurthu unda…?”</div>
+          <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;justify-content:center">
+            <div class="option" data-reveal="A">✔️ Undi. full clear ga undi</div>
+            <div class="option" data-reveal="A">✔️ cheppanu</div>
+            <div class="option" data-reveal="A">✔️ Confirm gaa undi kani nenu cheppanu</div>
+            <div class="option" data-reveal="A">❌ Ayyo bayatipomaa… gurthu ledhu</div>
+          </div>
+          <div class="reveal" id="revealA">Adeee… nene telusukovali ani kaadu…
+Nee gunde lo naku space unnadani telusu kundam ani ante. 💕</div>
+        </section>
+
+        <!-- PAGE 3 -->
+        <section data-index="3">
+          <h1>Janikiii…</h1>
+          <div class="from-bottom" id="softMsg">Nuvvu naa life lo entry ayyaka oka calm, oka glow, oka meaning vachchindi.
+Nuvvu matladite chaalu… nenu full peaceful ayipotha.</div>
+        </section>
+
+        <!-- PAGE 4 Photo 1 -->
+        <section data-index="4">
+          <div class="photo pop" id="photo1"><img src="" alt="photo1" data-src="https://drive.google.com/uc?export=view&id=1hjjTe9wG1UirSEu6lVxi8s_rdH8vCF8G" /></div>
+          <div class="reveal show">Idi chusi nenu em anukuntaa?
+‘Ee ammayi kosam eppudaina fight chestha… kani tanani vadileyali ani kadu ❤️🔥</div>
+        </section>
+
+        <!-- PAGE 5 Naughty sweet -->
+        <section data-index="5">
+          <div class="neon">Nee smile ela vuntado telusa…</div>
+          <div class="neon">Chinna light la untadi…</div>
+          <p style="color:var(--muted)">Rojuki oka sari kuda nee smile kanakapothe… day incomplete.</p>
+        </section>
+
+        <!-- PAGE 6 Photo 2 -->
+        <section data-index="6">
+          <div class="photo" id="photo2"><img src="" alt="photo2" data-src="https://drive.google.com/uc?export=view&id=1hjjTe9wG1UirSEu6lVxi8s_rdH8vCF8G" /></div>
+          <div class="reveal show zoom">Ee pic lo nuvvu cute kaadu…
+Ultra dangerous level attractive ga unnavu 😭🔥</div>
+        </section>
+
+        <!-- PAGE 7 Caring -->
+        <section data-index="7">
+          <div class="from-bottom" id="careMsg">Nuvvu happy ga unte…
+Nenu world lo happiest person.
+Nuvvu sad ga unte…
+Naku breathe kuda correct ga avvadu Janikiii.</div>
+        </section>
+
+        <!-- PAGE 8 Photo 3 -->
+        <section data-index="8">
+          <div class="photo" id="photo3"><img src="" alt="photo3" data-src="https://drive.google.com/uc?export=view&id=1RmIqzL-mYTT5HH2XUmpVy4SpCkVbHYNJ" /></div>
+          <div class="reveal show">Idi chuste na heart: 💗💗💗 Instant ga fast beat avutundi ra…</div>
+        </section>
+
+        <!-- PAGE 9 Q2 -->
+        <section data-index="9">
+          <div class="bigq">❓ “Nee first impression nannu chusi enti anukuva?”</div>
+          <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;justify-content:center">
+            <div class="option" data-reveal="B">Cute ga unnadu</div>
+            <div class="option" data-reveal="B">Konchem over talking</div>
+            <div class="option" data-reveal="B">Silent but dangerous</div>
+            <div class="option" data-reveal="B">Naku telusu… nannu already istapadavu 😏</div>
+          </div>
+          <div class="reveal" id="revealB">ni anukunna sare…
+Nenu matram ninne fix ayya.</div>
+        </section>
+
+        <!-- PAGE 10 Deep Emotional -->
+        <section data-index="10">
+          <div class="from-bottom">Life perfect kaakapovachu…
+Kaani ninnu kalisina taruvata…
+Chala things settle ayipoyayi ye.
+Nee presence oka magic.</div>
+        </section>
+
+        <!-- PAGE 11 Photo 4 -->
+        <section data-index="11">
+          <div class="photo" id="photo4"><img src="" alt="photo4" data-src="https://drive.google.com/uc?export=view&id=1MOPVH03vHwoLYi7SdSugbCyLN4ZJ0Rkn" /></div>
+          <div class="reveal show">Idi ade…
+Na favourite version of you.
+Simple… cute… heart-stealing.</div>
+        </section>
+
+        <!-- PAGE 12 Funny sweet -->
+        <section data-index="12">
+          <div class="from-bottom">Nuvvu matladite…
+Nenu 90% time smile avutanu.
+Remaining 10%? Nuvve entee chesav ani think chestha 😅❤️</div>
+        </section>
+
+        <!-- PAGE 13 Photo 5 -->
+        <section data-index="13">
+          <div class="photo" id="photo5"><img src="" alt="photo5" data-src="https://drive.google.com/uc?export=view&id=1nkid7cQ8JWL1Qwo-_18bd0oKeHivKeAh" /></div>
+          <div class="reveal show">Idilo ninnu chuste…
+Nenu decision fix cheskunta:
+‘Ee ammayini eppudu nammakam lose avvakunda chusukovali.’</div>
+        </section>
+
+        <!-- PAGE 14 Q3 -->
+        <section data-index="14">
+          <div class="bigq">❓ “Naku nunchi em expect chestav… honest gaa cheppu?”</div>
+          <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;justify-content:center">
+            <div class="option" data-reveal="C">Care</div>
+            <div class="option" data-reveal="C">Presence</div>
+            <div class="option" data-reveal="C">Loyalty</div>
+            <div class="option" data-reveal="C">Attention</div>
+            <div class="option" data-reveal="C">Annitini kuda ❤️</div>
+          </div>
+          <div class="reveal" id="revealC">Nuvvu deserve chesedi inka ekkuve…
+Nenu maximum ga try chestha.</div>
+        </section>
+
+        <!-- PAGE 15 Cute confession -->
+        <section data-index="15">
+          <div class="from-bottom">Janikiii…
+Late-night lo nee gurinchi think chestene untanu.
+Nuvvu unna feeling…
+Adi separate ra… enduku ante… nuvvu special.</div>
+        </section>
+
+        <!-- PAGE 16 Surprise letter -->
+        <section data-index="16">
+          <div style="width:640px;max-width:92%;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:12px;text-align:left;cursor:pointer" id="letter">
+            <strong>Dear Janiki…</strong>
+            <div style="margin-top:8px;color:var(--muted)">Edho chinna message matram kaadu idi.
+Nuvvu prema ante kaadu…
+Calm… safe… comfortable feeling.</div>
+            <div id="fullLetter" style="margin-top:12px;display:none;color:#eef2ff">Nee kosam prathi roju chinna chinna things chesanu — nuvvu navvu vachesetappudu na day bright avvuthu. Nenaithe eppudu unna vachchina support ni ivvadaniki ready ga untanu. Nee tho future kurinchi think chestene chesthunna dreams anni real avutayi ani anipistundi.</div>
+          </div>
+          <div style="color:var(--muted);font-size:13px">(Click → reveals full letter)</div>
+        </section>
+
+        <!-- PAGE 17 Heartbeat -->
+        <section data-index="17">
+          <div class="heart-big pulse">❤️</div>
+          <div style="margin-top:12px">Alaage…
+Nuvvu na heartbeat lo settle ayyav.
+Adi nijam.</div>
+        </section>
+
+        <!-- PAGE 18 Countdown -->
+        <section data-index="18">
+          <div class="count" id="countdown">3</div>
+          <div style="color:var(--muted)">Nee kosam oka chinna blast ra…</div>
+        </section>
+
+        <!-- PAGE 19 Confetti Birthday -->
+        <section data-index="19">
+          <div style="text-align:center">
+            <div style="font-size:26px;font-weight:800">🎉 Happy Birthday Janikiiiiii ❤️🎂 🎉</div>
+            <div style="margin-top:10px;color:var(--muted);max-width:720px;margin-left:auto;margin-right:auto">Nuvvu naa life lo unna roju Adi automatic ga special ayipotundi. Nee navvu, nee voice, nee presence… Idi chaalu naku.</div>
+          </div>
+          <canvas id="confettiCanvas" style="width:100%;height:100%;position:absolute;left:0;top:0;pointer-events:none"></canvas>
+        </section>
+
+        <!-- PAGE 20 Final -->
+        <section data-index="20">
+          <div style="text-align:center">
+            <div style="font-size:22px;margin-bottom:18px">Ee page close chesey mundu…
+Oka sari cheppu…
+Nenu nive kada…? ❤️</div>
+            <div class="heart-big pulse" style="font-size:80px">💗</div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="dots" id="dots"></div>
+        <div style="color:var(--muted);font-size:13px">Made with love 💕</div>
+      </footer>
+    </div>
+  </div>
+
+<script>
+// --- Basic pager ---
+const pages = document.querySelectorAll('main section');
+const main = document.getElementById('pages');
+let idx = 0;
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const dots = document.getElementById('dots');
+
+// --- Shared state variables ---
+// Declare early to avoid TDZ errors when page-effects run immediately.
+let heartInterval = null;
+let confettiRunning = false;
+let confettiTimer = null;
+let confettiCtx = null;
+let confettiParticles = [];
+
+function renderDots(){
+  dots.innerHTML='';
+  pages.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='dot'+(i===idx?' active':'');dots.appendChild(d);
+  })
+}
+
+function go(i){
+  idx = Math.max(0, Math.min(pages.length-1, i));
+  main.style.transform = `translateX(${-idx*100}%)`;
+  renderDots();
+  runPageEffects(idx+1);
+}
+prev.onclick = ()=> go(idx-1);
+next.onclick = ()=> go(idx+1);
+renderDots();
+
+// Initial effects
+function runPageEffects(pageIndex){
+  // hearts on page1
+  if(pageIndex===1) startHearts(); else stopHearts();
+  // show from-bottom elements
+  document.querySelectorAll('[data-index]').forEach(s=>{
+    if(+s.getAttribute('data-index')===pageIndex){
+      s.querySelectorAll('.from-bottom').forEach(el=>el.classList.add('show'));
+      s.querySelectorAll('.zoom').forEach(el=>el.classList.add('show'));
+      s.querySelectorAll('.reveal').forEach(el=>el.classList.remove('show'));
+    }
+  });
+  // specific reveals for question pages
+  if(pageIndex===2) document.getElementById('revealA').classList.remove('show');
+  if(pageIndex===9) document.getElementById('revealB').classList.remove('show');
+  if(pageIndex===14) document.getElementById('revealC').classList.remove('show');
+  // photo lazy load
+  const sec = document.querySelector(`main section[data-index='${pageIndex}']`);
+  if(sec){
+    sec.querySelectorAll('img').forEach(img=>{if(img.dataset.src && !img.src){img.src = img.dataset.src;img.parentElement.classList.add('pop')}})
+  }
+  // countdown page
+  if(pageIndex===18) startCountdown();
+  // confetti
+  if(pageIndex===19) startConfetti(); else stopConfetti();
+}
+
+// Run initial page effects for page 1
+runPageEffects(1);
+
+// Typewriter effect for page1
+(function typeWriter(){
+  const el = document.getElementById('type1');
+  const text = el.textContent;
+  el.textContent='';
+  let i=0;
+  function step(){
+    if(i<text.length){
+      el.textContent += text[i++];
+      setTimeout(step, 25 + Math.random()*30);
+    }
+  }
+  step();
+})();
+
+// Options reveal
+document.querySelectorAll('.option').forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    const id = opt.dataset.reveal;
+    if(id==='A') document.getElementById('revealA').classList.add('show');
+    if(id==='B') document.getElementById('revealB').classList.add('show');
+    if(id==='C') document.getElementById('revealC').classList.add('show');
+    // small bounce
+    opt.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:260});
+  });
+});
+
+// Letter click
+const letterEl = document.getElementById('letter');
+if(letterEl){
+  letterEl.addEventListener('click', ()=>{
+    const f = document.getElementById('fullLetter');
+    f.style.display = f.style.display==='block'?'none':'block';
+  });
+}
+
+// simple hearts generator
+function startHearts(){
+  const container = document.getElementById('hearts');
+  if(!container) return;
+  container.innerHTML='';
+  // clear existing interval first just in case
+  if(heartInterval) { clearInterval(heartInterval); heartInterval = null; }
+  heartInterval = setInterval(()=>{
+    const h = document.createElement('div');h.className='heart';
+    const size = 18 + Math.random()*28; h.style.width=size+'px';h.style.height=size+'px';
+    h.style.left = (20 + Math.random()*70)+'%';h.style.top = (60 + Math.random()*30)+'%';
+    h.style.opacity = Math.random();h.style.transform = `rotate(${(Math.random()*60)-30}deg)`;
+    container.appendChild(h);
+    h.animate([{transform:`translateY(0) scale(1)`},{transform:`translateY(-420px) scale(.6)`}],{duration:3500+Math.random()*1500,iterations:1,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>h.remove();
+  }, 420);
+}
+function stopHearts(){ if(heartInterval){ clearInterval(heartInterval); heartInterval = null; } const el = document.getElementById('hearts'); if(el) el.innerHTML=''; }
+
+// Countdown
+function startCountdown(){
+  const el = document.getElementById('countdown');
+  if(!el) return;
+  let c=3; el.textContent=c;
+  const t = setInterval(()=>{ c--; if(c<0){ clearInterval(t); el.textContent='0'; go(18); } else el.textContent=c; },1000);
+}
+
+// Confetti (very simple canvas confetti)
+function startConfetti(){
+  if(confettiRunning) return; confettiRunning=true;
+  const cnv=document.getElementById('confettiCanvas');
+  if(!cnv) return;
+  // set canvas pixel size
+  cnv.width = cnv.offsetWidth || cnv.clientWidth || 800;
+  cnv.height = cnv.offsetHeight || cnv.clientHeight || 400;
+  confettiCtx = cnv.getContext('2d');
+  confettiParticles = [];
+  for(let i=0;i<120;i++) confettiParticles.push({x:Math.random()*cnv.width,y:Math.random()*-cnv.height*2,vy:2+Math.random()*6,angle:Math.random()*360,size:6+Math.random()*8,color:`rgba(${150+Math.random()*100}, ${80+Math.random()*100}, ${80+Math.random()*100},1)`});
+  confettiTimer = setInterval(()=>{
+    confettiCtx.clearRect(0,0,cnv.width,cnv.height);
+    confettiParticles.forEach(p=>{
+      p.y += p.vy; p.x += Math.sin(p.y*0.02)*2;
+      confettiCtx.save(); confettiCtx.translate(p.x,p.y); confettiCtx.rotate(p.angle);
+      confettiCtx.fillStyle=p.color; confettiCtx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+      confettiCtx.restore();
+      if(p.y>cnv.height+20){ p.y = -20; p.x = Math.random()*cnv.width }
+    });
+  }, 30);
+}
+function stopConfetti(){ if(!confettiRunning) return; clearInterval(confettiTimer); confettiRunning=false; confettiParticles=[]; const cnv=document.getElementById('confettiCanvas'); if(confettiCtx && cnv) confettiCtx.clearRect(0,0,cnv.width,cnv.height); }
+
+// small autoshow for page reveal parts
+pages.forEach((s, i)=>{
+  if(i===0) return;
+  s.addEventListener('mouseenter', ()=>{});
+});
+
+// initial click nav by keyboard
+window.addEventListener('keydown', (e)=>{ if(e.key==='ArrowRight') go(idx+1); if(e.key==='ArrowLeft') go(idx-1); });
+
+// initialize
+go(0);
+
+
+// Tap to go to next page
+let currentPageTap = 1;
+document.addEventListener('click', () => {
+  currentPageTap++;
+  if (document.getElementById(`page${currentPageTap}`)) {
+    showPage(currentPageTap);
+  }
+});
+</script>
+</body>
+</html>
